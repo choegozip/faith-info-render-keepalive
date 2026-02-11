@@ -1,0 +1,22 @@
+# Render 무료 인스턴스 슬립 방지
+# 5분마다 API를 호출해 서버가 슬립에 들어가지 않도록 함
+
+name: Render Keep-Alive
+
+on:
+  schedule:
+    # 매 5분마다 실행 (cron: 분 시 일 월 요일)
+    - cron: '*/5 * * * *'
+  # 수동 실행 가능 (Actions 탭에서 "Run workflow")
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render API
+        run: |
+          curl -sf --max-time 120 \
+            -o /dev/null -w '%{http_code}' \
+            "${{ vars.RENDER_KEEPALIVE_URL || 'https://faith-info.onrender.com/api' }}"
+        continue-on-error: true  # 타임아웃/슬립 중이어도 워크플로우는 성공 처리
