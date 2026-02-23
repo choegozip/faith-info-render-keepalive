@@ -14,9 +14,16 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Render API
+      - name: Ping Render API (faith-info)
         run: |
           curl -sf --max-time 120 \
             -o /dev/null -w '%{http_code}' \
             "${{ vars.RENDER_KEEPALIVE_URL || 'https://faith-info.onrender.com/api' }}"
         continue-on-error: true  # 타임아웃/슬립 중이어도 워크플로우는 성공 처리
+
+      - name: Ping Render API (daycare-review)
+        run: |
+          curl -sf --max-time 120 \
+            -o /dev/null -w '%{http_code}' \
+            "https://daycare-review.onrender.com/api"
+        continue-on-error: true
